@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Liquid Glass Background ---- */
+.background {
+  background: url('./TashkentCity.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(5px) brightness(0.55) saturate(1.2);
+  position: fixed;
+  height: 100%;
+  width: 100%;
+  z-index: -1;
+}
+
+/* ---- Page layout ---- */
+.container {
+  max-width: 450px;
+  margin: auto;
+  padding-top: 40px;
+  padding-bottom: 40px;
+  text-align: center;
+  color: #fff;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+/* Liquid Glass Titles */
+.title {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-weight: 300;
+  opacity: 0.85;
+  margin-bottom: 28px;
+}
+
+/* ---- Liquid Glass Cards ---- */
+.card {
+  background: rgba(255,255,255,0.12);
+  padding: 28px;
+  margin: 20px 0;
+  border-radius: 28px;
+  backdrop-filter: blur(25px) saturate(1.8);
+  -webkit-backdrop-filter: blur(25px) saturate(1.8);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 50px rgba(0,0,0,0.45);
+}
+
+/* ---- Standard Switch-field ---- */
+.switch-field {
+  display: flex;
+  margin-bottom: 25px;
+  background: rgba(255,255,255,0.22);
+  backdrop-filter: blur(18px) saturate(1.2);
+  border-radius: 18px;
+  padding: 4px;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+.switch-field input {
+  display: none;
+}
+
+.switch-field label {
+  flex: 1;
+  padding: 12px 0;
+  text-align: center;
+  border-radius: 14px;
+  cursor: pointer;
+  color: #f0f0f0;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.switch-field input:checked + label {
+  background: rgba(255,255,255,0.75);
+  color: #000;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+}
+
+/* ---- Inputs ---- */
+.area, .location {
+  width: 100%;
+  padding: 14px;
+  border-radius: 16px;
+  border: none;
+  font-size: 16px;
+  margin-bottom: 22px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(14px);
+  transition: 0.2s;
+}
+
+.area:focus, .location:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(160,220,255,0.7);
+}
+
+/* ---- Liquid Button (iOS 16 style) ---- */
+.submit {
+  width: 100%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+  padding: 14px;
+  border: none;
+  border-radius: 18px;
+  font-size: 17px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #000;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.2);
+}
+
+.submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+}
+
+.submit:active {
+  transform: scale(0.97);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+
+/* ---- Result Box ---- */
+.result {
+  font-size: 19px;
+  margin-top: 20px;
+  background: rgba(255,255,255,0.55);
+  padding: 14px;
+  border-radius: 16px;
+  color: #000;
+  backdrop-filter: blur(16px);
+  font-weight: 500;
+  border: 1px solid rgba(0,0,0,0.15);
+}
+
+/* ---- NEW: Vertical Grouping / Grid Layout ---- */
+.switch-grid-container {
+  margin-bottom: 25px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px) saturate(1.6);
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.28);
+  padding: 4px;
+}
+
+.switch-field.switch-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  background: transparent;
+  backdrop-filter: none;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.switch-field.switch-grid label {
+  flex: unset;
+  padding: 10px 0;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1), 0 0 0 1px rgba(255,255,255,0.1);
+}
+
+.switch-field.switch-grid input:checked + label {
+  background: rgba(255,255,255,0.75);
+  color: #000;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.25), inset 0 0 0 1px rgba(0,0,0,0.1);
+}
+
+/* Cleanup: Hide obsolete horizontal scrolling */
+.switch-scroll, .scroll-inner {
+  display: none;
+}

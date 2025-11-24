@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tashkent Apartment Price Estimator</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="app.js"></script>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="background"></div>
+
+<div class="container">
+    <h1 class="title">Tashkent Apartment Price Estimator</h1>
+    <p class="subtitle">Enter property details to get an instant prediction</p>
+
+    <form class="form card">
+        <h2>Area (Square Meter)</h2>
+        <input class="area" type="text" id="uiSqMeter" name="SqMeter" value="">
+
+        <h2>Number of Rooms</h2>
+        <div class="switch-grid-container">
+            <div class="switch-field switch-grid">
+                <input type="radio" id="radio-bhk-1" name="uiRooms" value="1">
+                <label for="radio-bhk-1">1</label>
+
+                <input type="radio" id="radio-bhk-2" name="uiRooms" value="2" checked>
+                <label for="radio-bhk-2">2</label>
+
+                <input type="radio" id="radio-bhk-3" name="uiRooms" value="3">
+                <label for="radio-bhk-3">3</label>
+
+                <input type="radio" id="radio-bhk-4" name="uiRooms" value="4">
+                <label for="radio-bhk-4">4</label>
+
+                <input type="radio" id="radio-bhk-5" name="uiRooms" value="5">
+                <label for="radio-bhk-5">5</label>
+
+                <input type="radio" id="radio-bhk-6" name="uiRooms" value="6">
+                <label for="radio-bhk-6">6</label>
+
+                <input type="radio" id="radio-bhk-7" name="uiRooms" value="7">
+                <label for="radio-bhk-7">7</label>
+
+                <input type="radio" id="radio-bhk-8" name="uiRooms" value="8">
+                <label for="radio-bhk-8">8</label>
+
+                <input type="radio" id="radio-bhk-9" name="uiRooms" value="9">
+                <label for="radio-bhk-9">9</label>
+
+                <input type="radio" id="radio-bhk-10" name="uiRooms" value="10">
+                <label for="radio-bhk-10">10</label>
+            </div>
+        </div>
+
+        <h2>Floor</h2>
+        <div class="switch-grid-container">
+            <div class="switch-field switch-grid">
+                <input type="radio" id="radio-floor-1" name="uiFloor" value="1">
+                <label for="radio-floor-1">1</label>
+
+                <input type="radio" id="radio-floor-2" name="uiFloor" value="2" checked>
+                <label for="radio-floor-2">2</label>
+
+                <input type="radio" id="radio-floor-3" name="uiFloor" value="3">
+                <label for="radio-floor-3">3</label>
+
+                <input type="radio" id="radio-floor-4" name="uiFloor" value="4">
+                <label for="radio-floor-4">4</label>
+
+                <input type="radio" id="radio-floor-5" name="uiFloor" value="5">
+                <label for="radio-floor-5">5</label>
+
+                <input type="radio" id="radio-floor-6" name="uiFloor" value="6">
+                <label for="radio-floor-6">6</label>
+
+                <input type="radio" id="radio-floor-7" name="uiFloor" value="7">
+                <label for="radio-floor-7">7</label>
+
+                <input type="radio" id="radio-floor-8" name="uiFloor" value="8">
+                <label for="radio-floor-8">8</label>
+
+                <input type="radio" id="radio-floor-9" name="uiFloor" value="9">
+                <label for="radio-floor-9">9</label>
+
+                <input type="radio" id="radio-floor-10" name="uiFloor" value="10">
+                <label for="radio-floor-10">10</label>
+
+                <input type="radio" id="radio-floor-11" name="uiFloor" value="11">
+                <label for="radio-floor-11">11</label>
+
+                <input type="radio" id="radio-floor-12" name="uiFloor" value="12">
+                <label for="radio-floor-12">12</label>
+
+                <input type="radio" id="radio-floor-13" name="uiFloor" value="13">
+                <label for="radio-floor-13">13</label>
+
+                <input type="radio" id="radio-floor-14" name="uiFloor" value="14">
+                <label for="radio-floor-14">14</label>
+
+                <input type="radio" id="radio-floor-15" name="uiFloor" value="15">
+                <label for="radio-floor-15">15</label>
+            </div>
+        </div>
+
+        <h2>Location</h2>
+        <select class="location" id="uiLocations">
+            <option value="" disabled selected>Choose a Location</option>
+            <option>Bektemir</option>
+            <option>Chilonzor</option>
+            <option>Mirobod</option>
+            <option>Mirzo Ulug'bek</option>
+            <option>Olmazor</option>
+            <option>Sirg'ali</option>
+            <option>Shayhontohur</option>
+            <option>Uchtepa</option>
+            <option>Yakkasaroy</option>
+            <option>Yangihayot</option>
+            <option>Yashnobod</option>
+            <option>Yunusobod</option>
+        </select>
+
+        <button class="submit" onclick="onClickedEstimatePrice()" type="button">Estimate Price</button>
+
+        <div id="uiEstimatedPrice" class="result">
+            <h2></h2>
+        </div>
+    </form>
+</div>
+
+<svg width="0" height="0" style="position: absolute;">
+    <filter id="liquid-glass-distortion">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03 0.03" numOctaves="2" result="turbulence" seed="2"/>
+        <feDisplacementMap
+            in2="turbulence"
+            in="SourceGraphic"
+            scale="15"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            stitchTiles="no"
+        />
+    </filter>
+</svg>
+</body>
+</html>
